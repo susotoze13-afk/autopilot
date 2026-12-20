@@ -60,3 +60,15 @@
 ## Что построено (F1)
 
 - `write_snapshot(state)` в `autopilot/server.py` и `autopilot/data/tools/ap.py`: payload экранирует `<`, `>`, `&` в `\uXXXX` и `/` в `\/`; END ищется после BEGIN; добавлена приватная `_snapshot_payload(state)`. Сигнатура и возвращаемые строки не изменились.
+
+## Что построено (F2)
+
+- `parse_args(argv) -> (pos, opt, multi)`; `VALUE_OPTS` в `autopilot/cli.py` и `autopilot/data/tools/ap.py`; флаги без значения не потребляют следующий токен, флаги со значением принимают `--flag=value` или следующий токен.
+- `ap init` создаёт `.autopilot/ap.py`, `dashboard.html`, `index.html` (копия, не symlink).
+- `State["skillDir"] is None` у ручного `ap init` — маркер подготовленного прогона для `phases/0-preflight.md`, `0-instruments.md`, `0-resume.md`.
+- `REPO`/`REMOTE_SKILL` в инструменте указывают на `susotoze13-afk/autopilot`; сообщение обновления предлагает `ap install-skill --global`.
+- Быстрый старт в README/USAGE: `/autopilot` запускает прогон сам, ручной `ap init` — подготовленный прогон.
+
+## Что построено (F3)
+
+- `install_skill(target=None, global_=False) -> list[str]` без изменений; корневой `dashboard-template.html` не копируется, `phases/dashboard-template.html` копируется.

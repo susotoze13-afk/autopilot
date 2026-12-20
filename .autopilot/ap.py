@@ -65,8 +65,8 @@ PIDF = os.path.join(A, "serve.pid")
 LOG = os.path.join(A, "serve.log")
 BEGIN, END = "/*STATE-BEGIN*/", "/*STATE-END*/"
 WIN = os.name == "nt"
-REPO = "nick-vels/skills"
-REMOTE_SKILL = "https://raw.githubusercontent.com/%s/main/skills/autopilot/SKILL.md" % REPO
+REPO = "susotoze13-afk/autopilot"
+REMOTE_SKILL = "https://raw.githubusercontent.com/%s/main/autopilot/data/SKILL.md" % REPO
 STOP_DELAY = 12
 BEATS_KEPT = 2000
 LOG_KEPT = 300
@@ -492,6 +492,13 @@ def _snapshot_payload(state):
     return "window.STATE=" + raw + ";"
 
 
+def _write_text(path, text):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(tmp, path)
+
+
 def write_snapshot(state):
     try:
         page = open(PAGE, encoding="utf-8").read()
@@ -504,10 +511,14 @@ def write_snapshot(state):
     payload = _snapshot_payload(state)
     new = page[: i + len(BEGIN)] + payload + page[j:]
     if new != page:
-        tmp = PAGE + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write(new)
-        os.replace(tmp, PAGE)
+        _write_text(PAGE, new)
+    index = os.path.join(os.path.dirname(PAGE), "index.html")
+    try:
+        same = open(index, encoding="utf-8").read() == new
+    except OSError:
+        same = False
+    if not same:
+        _write_text(index, new)
     return "дашборд обновлён"
 
 
@@ -705,9 +716,9 @@ def check_update(state):
     if not remote or (local and remote <= local):
         return None
     home = _norm(os.path.expanduser("~"))
-    flag = " -g" if _norm(skill).startswith(home + "/.") else ""
+    flag = " --global" if _norm(skill).startswith(home + "/.") else ""
     v = lambda t: ".".join(map(str, t))
-    return ("вышла версия Autopilot %s (у тебя %s): npx skills update autopilot%s · "
+    return ("вышла версия Autopilot %s (у тебя %s): ap install-skill%s · "
             "что нового — github.com/%s/blob/main/CHANGELOG.md"
             % (v(remote), v(local) if local else "без номера", flag, REPO))
 
@@ -780,21 +791,46 @@ def ensure_gitignore():
 
 # ── команды ─────────────────────────────────────────────────────────────────
 
+VALUE_OPTS = {
+    "note", "slug", "title", "mode", "depth", "memory-file", "memory-owner",
+    "skill-dir", "tests", "commit", "result", "placeholder", "brief-file",
+    "repo", "branch", "remote", "description", "python", "item", "mismatch",
+}
+
+
 def parse_args(argv):
+    """Флаги со значением берут следующий токен (даже начинающийся с --) или
+    `--flag=value`; остальные флаги булевы и следующий позиционный не съедают."""
     pos, opt, multi = [], {}, {}
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a.startswith("--"):
-            key = a[2:]
-            if i + 1 < len(argv) and not argv[i + 1].startswith("--"):
-                opt[key] = argv[i + 1]
-                multi.setdefault(key, []).append(argv[i + 1])
-                i += 2
+        if a.startswith("--") and a != "--":
+            raw = a[2:]
+            if "=" in raw:
+                key, val = raw.split("=", 1)
+                if key in VALUE_OPTS:
+                    opt[key] = val
+                    multi.setdefault(key, []).append(val)
+                else:
+                    opt[key] = True
+                i += 1
+                continue
+            key = raw
+            if key in VALUE_OPTS:
+                if i + 1 < len(argv):
+                    val = argv[i + 1]
+                    opt[key] = val
+                    multi.setdefault(key, []).append(val)
+                    i += 2
+                else:
+                    opt[key] = None
+                    i += 1
                 continue
             opt[key] = True
-        else:
-            pos.append(a)
+            i += 1
+            continue
+        pos.append(a)
         i += 1
     return pos, opt, multi
 

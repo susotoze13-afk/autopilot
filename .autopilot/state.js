@@ -13,7 +13,7 @@ window.STATE =
   "skillDir": "C:/Users/1/.agents/skills/autopilot",
   "baseCommit": "83b89fa",
   "startedAt": "2026-12-20T20:01:28+03:00",
-  "updatedAt": "2026-12-20T20:27:04+03:00",
+  "updatedAt": "2026-12-20T20:41:54+03:00",
   "finishedAt": null,
   "stages": [
     {
@@ -210,19 +210,76 @@ window.STATE =
       "review": "да — ремонт ветки",
       "model": "сильная",
       "status": "done",
-      "retries": 0,
-      "repairs": 0,
       "startedAt": "2026-12-20T20:24:02+03:00",
       "finishedAt": "2026-12-20T20:27:04+03:00",
+      "retries": 0,
+      "repairs": 0,
       "tests": {
         "passed": 31,
         "failed": 0
       },
       "commit": "0b6ef04"
+    },
+    {
+      "id": "F2",
+      "title": "Исправления независимого ревью",
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04i",
+        "R05i"
+      ],
+      "blockedBy": [],
+      "wave": 5,
+      "zone": [
+        "autopilot/",
+        "README.md",
+        "docs/",
+        "tests/"
+      ],
+      "review": "да — ремонт ветки",
+      "model": "сильная",
+      "status": "done",
+      "startedAt": "2026-12-20T20:31:12+03:00",
+      "finishedAt": "2026-12-20T20:37:48+03:00",
+      "retries": 0,
+      "repairs": 0,
+      "tests": {
+        "passed": 39,
+        "failed": 0
+      },
+      "commit": "150e587"
+    },
+    {
+      "id": "F3",
+      "title": "Один dashboard-template.html в установленном навыке",
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "blockedBy": [],
+      "wave": 6,
+      "zone": [
+        "autopilot/install.py",
+        "tests/"
+      ],
+      "review": "да — ремонт ветки",
+      "model": "сильная",
+      "status": "done",
+      "retries": 0,
+      "repairs": 0,
+      "startedAt": "2026-12-20T20:39:47+03:00",
+      "finishedAt": "2026-12-20T20:41:54+03:00",
+      "tests": {
+        "passed": 40,
+        "failed": 0
+      },
+      "commit": "7ce2a6e"
     }
   ],
   "tests": {
-    "passed": 31,
+    "passed": 40,
     "failed": 0
   },
   "debt": {
@@ -245,7 +302,9 @@ window.STATE =
     "tests/test_state_module.py:14 — тавтологичная проверка rev: save() мутирует loaded, сравнивать с rev до save()",
     "autopilot/cli.py:72-88 — parse_args для флага без значения съедает следующий позиционный аргумент",
     "autopilot/server.py:48-52 — маркер /*STATE-END*/ в payload ломает dashboard.html",
-    "autopilot/cli.py:12, autopilot/ap.py:13-20 — неиспользуемые импорты"
+    "autopilot/cli.py:12, autopilot/ap.py:13-20 — неиспользуемые импорты",
+    "tests/test_review_fixes.py:167-171 — тест держится за дословные английские фразы в прозе фаз",
+    "tests/test_review_fixes.py:107-142 — фейковый urlopen не проверяет фактический URL запроса"
   ],
   "blind": null,
   "beats": [
@@ -278,9 +337,17 @@ window.STATE =
     "2026-12-20T20:24:01+03:00",
     "2026-12-20T20:24:02+03:00",
     "2026-12-20T20:26:25+03:00",
-    "2026-12-20T20:27:04+03:00"
+    "2026-12-20T20:27:04+03:00",
+    "2026-12-20T20:31:11+03:00",
+    "2026-12-20T20:31:12+03:00",
+    "2026-12-20T20:35:42+03:00",
+    "2026-12-20T20:37:48+03:00",
+    "2026-12-20T20:39:46+03:00",
+    "2026-12-20T20:39:47+03:00",
+    "2026-12-20T20:41:10+03:00",
+    "2026-12-20T20:41:54+03:00"
   ],
-  "rev": 34,
+  "rev": 45,
   "waiting": null,
   "waits": [],
   "log": [
@@ -526,6 +593,92 @@ window.STATE =
         "passed": 31,
         "failed": 0
       }
+    },
+    {
+      "t": "2026-12-20T20:31:11+03:00",
+      "k": "tickets",
+      "n": 6
+    },
+    {
+      "t": "2026-12-20T20:31:12+03:00",
+      "k": "gate",
+      "g": "G3",
+      "ok": true,
+      "problems": 0
+    },
+    {
+      "t": "2026-12-20T20:31:12+03:00",
+      "k": "ticket",
+      "ids": [
+        "F2"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:35:42+03:00",
+      "k": "ticket",
+      "ids": [
+        "F2"
+      ],
+      "act": "review"
+    },
+    {
+      "t": "2026-12-20T20:37:48+03:00",
+      "k": "add",
+      "key": "concerns",
+      "n": 2
+    },
+    {
+      "t": "2026-12-20T20:37:48+03:00",
+      "k": "ticket",
+      "ids": [
+        "F2"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 39,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-12-20T20:39:46+03:00",
+      "k": "tickets",
+      "n": 7
+    },
+    {
+      "t": "2026-12-20T20:39:46+03:00",
+      "k": "gate",
+      "g": "G3",
+      "ok": true,
+      "problems": 0
+    },
+    {
+      "t": "2026-12-20T20:39:47+03:00",
+      "k": "ticket",
+      "ids": [
+        "F3"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:41:10+03:00",
+      "k": "ticket",
+      "ids": [
+        "F3"
+      ],
+      "act": "review"
+    },
+    {
+      "t": "2026-12-20T20:41:54+03:00",
+      "k": "ticket",
+      "ids": [
+        "F3"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 40,
+        "failed": 0
+      }
     }
   ],
   "reqList": [
@@ -576,7 +729,7 @@ window.STATE =
     },
     "G3": {
       "ok": true,
-      "at": "2026-12-20T20:24:01+03:00",
+      "at": "2026-12-20T20:39:46+03:00",
       "problems": 0
     }
   },
