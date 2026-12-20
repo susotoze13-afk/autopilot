@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autopilot"
+version = "2.1.0"
+description = "Autopilot — агентские навыки и CLI для product-разработки от брифа до работающего проекта"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+autopilot = "autopilot.cli:main"
+ap = "autopilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["autopilot*"]
+
+[tool.setuptools.package-data]
+autopilot = [
+    "data/*",
+    "data/phases/*",
+    "data/prompts/*",
+    "data/tools/*",
+]
