@@ -484,15 +484,24 @@ def audit(state):
 
 # ── страница и сервер ───────────────────────────────────────────────────────
 
+def _snapshot_payload(state):
+    """JSON снимка без символов, способных сломать script/комментарий или маркеры."""
+    raw = json.dumps(state, ensure_ascii=False)
+    raw = raw.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    raw = raw.replace("/", "\\/")
+    return "window.STATE=" + raw + ";"
+
+
 def write_snapshot(state):
     try:
         page = open(PAGE, encoding="utf-8").read()
     except FileNotFoundError:
         return "страницы нет — перекопируй dashboard.html из навыка"
-    i, j = page.find(BEGIN), page.find(END)
+    i = page.find(BEGIN)
+    j = page.find(END, i + len(BEGIN)) if i >= 0 else -1
     if i < 0 or j < 0:
         return "страница без маркеров снимка — перекопируй dashboard.html из навыка"
-    payload = "window.STATE=" + json.dumps(state, ensure_ascii=False).replace("</", "<\\/") + ";"
+    payload = _snapshot_payload(state)
     new = page[: i + len(BEGIN)] + payload + page[j:]
     if new != page:
         tmp = PAGE + ".tmp"

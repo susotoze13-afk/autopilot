@@ -13,7 +13,7 @@ window.STATE =
   "skillDir": "C:/Users/1/.agents/skills/autopilot",
   "baseCommit": "83b89fa",
   "startedAt": "2026-12-20T20:01:28+03:00",
-  "updatedAt": "2026-12-20T20:16:49+03:00",
+  "updatedAt": "2026-12-20T20:27:04+03:00",
   "finishedAt": null,
   "stages": [
     {
@@ -49,12 +49,14 @@ window.STATE =
     },
     {
       "id": "build",
-      "status": "active",
-      "startedAt": "2026-12-20T20:07:05+03:00"
+      "status": "done",
+      "startedAt": "2026-12-20T20:07:05+03:00",
+      "finishedAt": "2026-12-20T20:21:47+03:00"
     },
     {
       "id": "review",
-      "status": "pending"
+      "status": "active",
+      "startedAt": "2026-12-20T20:21:47+03:00"
     },
     {
       "id": "final",
@@ -63,8 +65,8 @@ window.STATE =
   ],
   "requirements": {
     "total": 6,
-    "done": 3,
-    "inTicket": 3,
+    "done": 6,
+    "inTicket": 0,
     "inSpec": 0,
     "placeholder": 0,
     "deferred": 0,
@@ -90,10 +92,10 @@ window.STATE =
       "review": "да — фундамент",
       "model": "сильная",
       "status": "done",
-      "retries": 0,
-      "repairs": 0,
       "startedAt": "2026-12-20T20:07:11+03:00",
       "finishedAt": "2026-12-20T20:12:31+03:00",
+      "retries": 0,
+      "repairs": 0,
       "tests": {
         "passed": 24,
         "failed": 0
@@ -119,10 +121,10 @@ window.STATE =
       "review": "нет",
       "model": "обычная",
       "status": "done",
-      "retries": 0,
-      "repairs": 0,
       "startedAt": "2026-12-20T20:12:34+03:00",
       "finishedAt": "2026-12-20T20:13:52+03:00",
+      "retries": 0,
+      "repairs": 0,
       "tests": {
         "passed": 28,
         "failed": 0
@@ -148,10 +150,10 @@ window.STATE =
       "review": "нет",
       "model": "обычная",
       "status": "done",
-      "retries": 0,
-      "repairs": 0,
       "startedAt": "2026-12-20T20:07:11+03:00",
       "finishedAt": "2026-12-20T20:09:29+03:00",
+      "retries": 0,
+      "repairs": 0,
       "tests": {
         "passed": 24,
         "failed": 0
@@ -179,17 +181,48 @@ window.STATE =
       ],
       "review": "да — риск (публичный релиз)",
       "model": "сильная",
-      "status": "repair",
+      "status": "done",
+      "startedAt": "2026-12-20T20:13:58+03:00",
+      "finishedAt": "2026-12-20T20:21:44+03:00",
       "retries": 0,
       "repairs": 1,
-      "startedAt": "2026-12-20T20:13:58+03:00",
       "repairFindings": [
         "publish.ps1: локальные проверки до gh repo create; отказ при грязном дереве/секретах; CHANGELOG: убрать ссылку на несуществующий тег"
-      ]
+      ],
+      "tests": {
+        "passed": 28,
+        "failed": 0
+      },
+      "commit": "da45e1b"
+    },
+    {
+      "id": "F1",
+      "title": "Безопасная запись снимка состояния в дашборд",
+      "requirements": [
+        "R03"
+      ],
+      "blockedBy": [],
+      "wave": 4,
+      "zone": [
+        "autopilot/server.py",
+        "tests/"
+      ],
+      "review": "да — ремонт ветки",
+      "model": "сильная",
+      "status": "done",
+      "retries": 0,
+      "repairs": 0,
+      "startedAt": "2026-12-20T20:24:02+03:00",
+      "finishedAt": "2026-12-20T20:27:04+03:00",
+      "tests": {
+        "passed": 31,
+        "failed": 0
+      },
+      "commit": "0b6ef04"
     }
   ],
   "tests": {
-    "passed": 28,
+    "passed": 31,
     "failed": 0
   },
   "debt": {
@@ -238,9 +271,16 @@ window.STATE =
     "2026-12-20T20:13:52+03:00",
     "2026-12-20T20:13:58+03:00",
     "2026-12-20T20:15:59+03:00",
-    "2026-12-20T20:16:49+03:00"
+    "2026-12-20T20:16:49+03:00",
+    "2026-12-20T20:21:44+03:00",
+    "2026-12-20T20:21:47+03:00",
+    "2026-12-20T20:23:55+03:00",
+    "2026-12-20T20:24:01+03:00",
+    "2026-12-20T20:24:02+03:00",
+    "2026-12-20T20:26:25+03:00",
+    "2026-12-20T20:27:04+03:00"
   ],
-  "rev": 26,
+  "rev": 34,
   "waiting": null,
   "waits": [],
   "log": [
@@ -422,23 +462,87 @@ window.STATE =
       ],
       "act": "repair",
       "note": "publish.ps1: локальные проверки до gh repo create; отказ при грязном дереве/секретах; CHANGELOG: убрать ссылку на несуществующий тег"
+    },
+    {
+      "t": "2026-12-20T20:21:44+03:00",
+      "k": "ticket",
+      "ids": [
+        "04"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 28,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-12-20T20:21:47+03:00",
+      "k": "stage",
+      "id": "review",
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:23:55+03:00",
+      "k": "add",
+      "key": "report",
+      "n": 7
+    },
+    {
+      "t": "2026-12-20T20:24:01+03:00",
+      "k": "tickets",
+      "n": 5
+    },
+    {
+      "t": "2026-12-20T20:24:01+03:00",
+      "k": "gate",
+      "g": "G3",
+      "ok": true,
+      "problems": 0
+    },
+    {
+      "t": "2026-12-20T20:24:02+03:00",
+      "k": "ticket",
+      "ids": [
+        "F1"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:26:25+03:00",
+      "k": "ticket",
+      "ids": [
+        "F1"
+      ],
+      "act": "review"
+    },
+    {
+      "t": "2026-12-20T20:27:04+03:00",
+      "k": "ticket",
+      "ids": [
+        "F1"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 31,
+        "failed": 0
+      }
     }
   ],
   "reqList": [
     {
       "id": "R01",
       "text": "«оформи и опубликуй autopilot в репозитории на github»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R02",
       "text": "«другие продакты могли себе устанавливать»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R03",
       "text": "«использоваить этот набор агентсчких скиллов»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R04i",
@@ -472,7 +576,7 @@ window.STATE =
     },
     "G3": {
       "ok": true,
-      "at": "2026-12-20T20:06:43+03:00",
+      "at": "2026-12-20T20:24:01+03:00",
       "problems": 0
     }
   },
@@ -498,5 +602,14 @@ window.STATE =
     "reason": "публикация агентских навыков в публичном репозитории — высокий риск из-за видимости; нужна независимая проверка перед релизом.",
     "override": "none",
     "override_reason": "—"
-  }
+  },
+  "report": [
+    "tests/test_state_module.py:14 — проверка роста rev тавтологична: тест проходит даже без роста rev.",
+    "autopilot/cli.py:72-88 — флаг без значения съедает следующий позиционный аргумент (ap --no-serve init --slug x).",
+    "autopilot/cli.py:12, autopilot/ap.py:13-20 — неиспользуемые импорты в модулях фундамента.",
+    "tests/test_install.py — не покрыт отказ install_skill при отсутствии данных пакета.",
+    "scripts/verify-publish.ps1 — проверяет editable-установку, а не pip install git+https://; package-data в wheel не проверяется.",
+    "README.md, docs/USAGE.md — обещают index.html и ap.py в .autopilot/, но ap init их не создаёт.",
+    "autopilot/server.py:51 — payload не экранирует <!--; строка состояния с этим маркером ломает дашборд."
+  ]
 }

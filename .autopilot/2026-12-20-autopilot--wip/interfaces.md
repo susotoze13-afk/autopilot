@@ -56,3 +56,7 @@
 - `scripts/publish.ps1 [-Repo susotoze13-afk/autopilot] [-Description ...] [-Branch main] [-Remote origin] -> exit 0|1`.
 - `scripts/verify-publish.ps1 [-Repo ...] [-Branch main] [-Python python] -> exit 0|1`.
 - `CHANGELOG.md` — запись 2.1.0 / 2026-12-20.
+
+## Что построено (F1)
+
+- `write_snapshot(state)` в `autopilot/server.py` и `autopilot/data/tools/ap.py`: payload экранирует `<`, `>`, `&` в `\uXXXX` и `/` в `\/`; END ищется после BEGIN; добавлена приватная `_snapshot_payload(state)`. Сигнатура и возвращаемые строки не изменились.
