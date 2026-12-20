@@ -37,3 +37,22 @@
 - **Не трогать:** `.autopilot/state.js` руками (только через `ap.py`), чужие файлы вне зоны таска.
 - **Секреты:** никогда не коммитить `.env`; токены не запрашивать и не писать в файлы.
 - **Windows:** в путях использовать `pathlib`; не полагаться на bash-конструкции.
+
+## Что построено (T01)
+
+- `autopilot.cli.main(argv=None) -> int`; console scripts `autopilot` и `ap`.
+- `autopilot.state`: `State` (`.root`, `.autopilot_dir`, `.run_dir`, `.state_file`, `.page_file`, `.readme_file`, `.pid_file`, `.log_file`, `.save()`), `load(root=None)`, `save(state)`, `project_root()`, `ensure_gitignore()`, `AutopilotError`.
+- `autopilot.server`: `serve(state)`, `stop(root=None)`, `stop_now(root=None)`, `stop_later(state)`, `write_snapshot(state)`, `copy_dashboard(state)`, `check_update(state)`.
+- `autopilot.ap`: `cmd_init(root, opt)`, `cmd_stage`, `cmd_ticket`, `cmd_set`, `cmd_add`, `cmd_numbers`, `cmd_ask`, `cmd_finish`, `cmd_reopen`, `cmd_commits`, `main`.
+- Env `AUTOPILOT_TEST_DIR` задаёт корень проекта и отключает HTTP-сервер.
+- Файлы: `.autopilot/state.js`, `.autopilot/dashboard.html`, `.autopilot/README.md`, `AGENTS.md` с маркерами `autopilot:start/end`, `CLAUDE.md` = `@AGENTS.md`, строка `.autopilot/serve.*` в `.gitignore`.
+
+## Что построено (T02)
+
+- `autopilot.install.install_skill(target=None, global_=False) -> list[str]` — копирует `SKILL.md`, `phases/`, `prompts/`, `tools/`, `dashboard-template.html`; пропускает `__pycache__` и `*.pyc`; при отсутствии данных бросает `AutopilotError`.
+
+## Что построено (T04)
+
+- `scripts/publish.ps1 [-Repo susotoze13-afk/autopilot] [-Description ...] [-Branch main] [-Remote origin] -> exit 0|1`.
+- `scripts/verify-publish.ps1 [-Repo ...] [-Branch main] [-Python python] -> exit 0|1`.
+- `CHANGELOG.md` — запись 2.1.0 / 2026-12-20.

@@ -11,9 +11,9 @@ window.STATE =
   "memoryFile": "AGENTS.md",
   "memoryOwner": "autopilot",
   "skillDir": "C:/Users/1/.agents/skills/autopilot",
-  "baseCommit": null,
+  "baseCommit": "83b89fa",
   "startedAt": "2026-12-20T20:01:28+03:00",
-  "updatedAt": "2026-12-20T20:06:43+03:00",
+  "updatedAt": "2026-12-20T20:16:49+03:00",
   "finishedAt": null,
   "stages": [
     {
@@ -43,12 +43,14 @@ window.STATE =
     },
     {
       "id": "plan",
-      "status": "active",
-      "startedAt": "2026-12-20T20:06:29+03:00"
+      "status": "done",
+      "startedAt": "2026-12-20T20:06:29+03:00",
+      "finishedAt": "2026-12-20T20:07:05+03:00"
     },
     {
       "id": "build",
-      "status": "pending"
+      "status": "active",
+      "startedAt": "2026-12-20T20:07:05+03:00"
     },
     {
       "id": "review",
@@ -61,8 +63,8 @@ window.STATE =
   ],
   "requirements": {
     "total": 6,
-    "done": 0,
-    "inTicket": 6,
+    "done": 3,
+    "inTicket": 3,
     "inSpec": 0,
     "placeholder": 0,
     "deferred": 0,
@@ -87,9 +89,16 @@ window.STATE =
       ],
       "review": "да — фундамент",
       "model": "сильная",
-      "status": "pending",
+      "status": "done",
       "retries": 0,
-      "repairs": 0
+      "repairs": 0,
+      "startedAt": "2026-12-20T20:07:11+03:00",
+      "finishedAt": "2026-12-20T20:12:31+03:00",
+      "tests": {
+        "passed": 24,
+        "failed": 0
+      },
+      "commit": "b2af946"
     },
     {
       "id": "02",
@@ -109,9 +118,16 @@ window.STATE =
       ],
       "review": "нет",
       "model": "обычная",
-      "status": "pending",
+      "status": "done",
       "retries": 0,
-      "repairs": 0
+      "repairs": 0,
+      "startedAt": "2026-12-20T20:12:34+03:00",
+      "finishedAt": "2026-12-20T20:13:52+03:00",
+      "tests": {
+        "passed": 28,
+        "failed": 0
+      },
+      "commit": "2fbcdcd"
     },
     {
       "id": "03",
@@ -131,9 +147,16 @@ window.STATE =
       ],
       "review": "нет",
       "model": "обычная",
-      "status": "pending",
+      "status": "done",
       "retries": 0,
-      "repairs": 0
+      "repairs": 0,
+      "startedAt": "2026-12-20T20:07:11+03:00",
+      "finishedAt": "2026-12-20T20:09:29+03:00",
+      "tests": {
+        "passed": 24,
+        "failed": 0
+      },
+      "commit": "49e16cb"
     },
     {
       "id": "04",
@@ -156,12 +179,19 @@ window.STATE =
       ],
       "review": "да — риск (публичный релиз)",
       "model": "сильная",
-      "status": "pending",
+      "status": "repair",
       "retries": 0,
-      "repairs": 0
+      "repairs": 1,
+      "startedAt": "2026-12-20T20:13:58+03:00",
+      "repairFindings": [
+        "publish.ps1: локальные проверки до gh repo create; отказ при грязном дереве/секретах; CHANGELOG: убрать ссылку на несуществующий тег"
+      ]
     }
   ],
-  "tests": null,
+  "tests": {
+    "passed": 28,
+    "failed": 0
+  },
   "debt": {
     "placeholders": [],
     "assumptions": [
@@ -178,7 +208,12 @@ window.STATE =
     "deferred": 0,
     "items": []
   },
-  "concerns": [],
+  "concerns": [
+    "tests/test_state_module.py:14 — тавтологичная проверка rev: save() мутирует loaded, сравнивать с rev до save()",
+    "autopilot/cli.py:72-88 — parse_args для флага без значения съедает следующий позиционный аргумент",
+    "autopilot/server.py:48-52 — маркер /*STATE-END*/ в payload ломает dashboard.html",
+    "autopilot/cli.py:12, autopilot/ap.py:13-20 — неиспользуемые импорты"
+  ],
   "blind": null,
   "beats": [
     "2026-12-20T20:01:28+03:00",
@@ -192,9 +227,20 @@ window.STATE =
     "2026-12-20T20:06:28+03:00",
     "2026-12-20T20:06:29+03:00",
     "2026-12-20T20:06:42+03:00",
-    "2026-12-20T20:06:43+03:00"
+    "2026-12-20T20:06:43+03:00",
+    "2026-12-20T20:07:04+03:00",
+    "2026-12-20T20:07:05+03:00",
+    "2026-12-20T20:07:11+03:00",
+    "2026-12-20T20:09:29+03:00",
+    "2026-12-20T20:11:19+03:00",
+    "2026-12-20T20:12:31+03:00",
+    "2026-12-20T20:12:34+03:00",
+    "2026-12-20T20:13:52+03:00",
+    "2026-12-20T20:13:58+03:00",
+    "2026-12-20T20:15:59+03:00",
+    "2026-12-20T20:16:49+03:00"
   ],
-  "rev": 14,
+  "rev": 26,
   "waiting": null,
   "waits": [],
   "log": [
@@ -278,6 +324,104 @@ window.STATE =
       "g": "G3",
       "ok": true,
       "problems": 0
+    },
+    {
+      "t": "2026-12-20T20:07:05+03:00",
+      "k": "stage",
+      "id": "build",
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:07:11+03:00",
+      "k": "ticket",
+      "ids": [
+        "01",
+        "03"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:09:29+03:00",
+      "k": "ticket",
+      "ids": [
+        "03"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 24,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-12-20T20:11:19+03:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "review"
+    },
+    {
+      "t": "2026-12-20T20:12:31+03:00",
+      "k": "add",
+      "key": "concerns",
+      "n": 4
+    },
+    {
+      "t": "2026-12-20T20:12:31+03:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 24,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-12-20T20:12:34+03:00",
+      "k": "ticket",
+      "ids": [
+        "02"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:13:52+03:00",
+      "k": "ticket",
+      "ids": [
+        "02"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 28,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-12-20T20:13:58+03:00",
+      "k": "ticket",
+      "ids": [
+        "04"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:15:59+03:00",
+      "k": "ticket",
+      "ids": [
+        "04"
+      ],
+      "act": "review"
+    },
+    {
+      "t": "2026-12-20T20:16:49+03:00",
+      "k": "ticket",
+      "ids": [
+        "04"
+      ],
+      "act": "repair",
+      "note": "publish.ps1: локальные проверки до gh repo create; отказ при грязном дереве/секретах; CHANGELOG: убрать ссылку на несуществующий тег"
     }
   ],
   "reqList": [
@@ -299,17 +443,17 @@ window.STATE =
     {
       "id": "R04i",
       "text": "(подразумевается) репозиторий содержит документацию по установке",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R05i",
       "text": "(подразумевается) репозиторий содержит инструкции по использованию",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R06i",
       "text": "(подразумевается) лицензия и условия использования понятны",
-      "status": "in-ticket"
+      "status": "done"
     }
   ],
   "gates": {
