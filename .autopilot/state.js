@@ -2,7 +2,7 @@ window.STATE =
 {
   "version": 2,
   "slug": "autopilot",
-  "dir": "2026-12-20-autopilot--wip",
+  "dir": "2026-12-20-autopilot",
   "title": "Autopilot — агентские навыки для product-разработки",
   "mode": "full",
   "depth": "normal",
@@ -13,8 +13,8 @@ window.STATE =
   "skillDir": "C:/Users/1/.agents/skills/autopilot",
   "baseCommit": "83b89fa",
   "startedAt": "2026-12-20T20:01:28+03:00",
-  "updatedAt": "2026-12-20T20:41:54+03:00",
-  "finishedAt": null,
+  "updatedAt": "2026-12-20T20:49:40+03:00",
+  "finishedAt": "2026-12-20T20:49:40+03:00",
   "stages": [
     {
       "id": "preflight",
@@ -55,12 +55,15 @@ window.STATE =
     },
     {
       "id": "review",
-      "status": "active",
-      "startedAt": "2026-12-20T20:21:47+03:00"
+      "status": "done",
+      "startedAt": "2026-12-20T20:21:47+03:00",
+      "finishedAt": "2026-12-20T20:42:44+03:00"
     },
     {
       "id": "final",
-      "status": "pending"
+      "status": "done",
+      "startedAt": "2026-12-20T20:42:44+03:00",
+      "finishedAt": "2026-12-20T20:49:40+03:00"
     }
   ],
   "requirements": {
@@ -306,7 +309,11 @@ window.STATE =
     "tests/test_review_fixes.py:167-171 — тест держится за дословные английские фразы в прозе фаз",
     "tests/test_review_fixes.py:107-142 — фейковый urlopen не проверяет фактический URL запроса"
   ],
-  "blind": null,
+  "blind": {
+    "checked": 4,
+    "matched": 4,
+    "mismatches": []
+  },
   "beats": [
     "2026-12-20T20:01:28+03:00",
     "2026-12-20T20:01:57+03:00",
@@ -345,9 +352,13 @@ window.STATE =
     "2026-12-20T20:39:46+03:00",
     "2026-12-20T20:39:47+03:00",
     "2026-12-20T20:41:10+03:00",
-    "2026-12-20T20:41:54+03:00"
+    "2026-12-20T20:41:54+03:00",
+    "2026-12-20T20:42:44+03:00",
+    "2026-12-20T20:48:17+03:00",
+    "2026-12-20T20:48:18+03:00",
+    "2026-12-20T20:49:40+03:00"
   ],
-  "rev": 45,
+  "rev": 50,
   "waiting": null,
   "waits": [],
   "log": [
@@ -679,6 +690,37 @@ window.STATE =
         "passed": 40,
         "failed": 0
       }
+    },
+    {
+      "t": "2026-12-20T20:42:44+03:00",
+      "k": "stage",
+      "id": "final",
+      "act": "start"
+    },
+    {
+      "t": "2026-12-20T20:48:17+03:00",
+      "k": "gate",
+      "g": "G4",
+      "ok": true,
+      "checked": 4,
+      "matched": 4
+    },
+    {
+      "t": "2026-12-20T20:48:18+03:00",
+      "k": "add",
+      "key": "report",
+      "n": 1
+    },
+    {
+      "t": "2026-12-20T20:49:40+03:00",
+      "k": "tests",
+      "passed": 40,
+      "failed": 0
+    },
+    {
+      "t": "2026-12-20T20:49:40+03:00",
+      "k": "finish",
+      "result": "Публичный репозиторий susotoze13-afk/autopilot с Python-пакетом, CLI ap, навыком /autopilot, документацией и лицензией MIT"
     }
   ],
   "reqList": [
@@ -731,9 +773,15 @@ window.STATE =
       "ok": true,
       "at": "2026-12-20T20:39:46+03:00",
       "problems": 0
+    },
+    "G4": {
+      "ok": true,
+      "at": "2026-12-20T20:48:17+03:00",
+      "checked": 4,
+      "matched": 4
     }
   },
-  "result": null,
+  "result": "Публичный репозиторий susotoze13-afk/autopilot с Python-пакетом, CLI ap, навыком /autopilot, документацией и лицензией MIT",
   "peRouting": {
     "items": [
       "Stack: `unknown`",
@@ -763,6 +811,7 @@ window.STATE =
     "tests/test_install.py — не покрыт отказ install_skill при отсутствии данных пакета.",
     "scripts/verify-publish.ps1 — проверяет editable-установку, а не pip install git+https://; package-data в wheel не проверяется.",
     "README.md, docs/USAGE.md — обещают index.html и ap.py в .autopilot/, но ap init их не создаёт.",
-    "autopilot/server.py:51 — payload не экранирует <!--; строка состояния с этим маркером ломает дашборд."
+    "autopilot/server.py:51 — payload не экранирует <!--; строка состояния с этим маркером ломает дашборд.",
+    "Повторная установка навыка поверх старой версии не удаляет оставшуюся корневую копию dashboard-template.html; для чистых установок исправлено в F3."
   ]
 }
