@@ -14,6 +14,9 @@ from .state import AutopilotError, project_root
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 SKIP_DIRS = {"__pycache__"}
+# Корневая копия шаблона не нужна в установленном навыке: phases/0-instruments.md
+# ищет phases/dashboard-template.html, а корневая ломает вычисление skillDir.
+SKIP_ROOT_FILES = {"dashboard-template.html"}
 REQUIRED = ("SKILL.md", "dashboard-template.html", "phases", "prompts", "tools")
 
 
@@ -53,6 +56,8 @@ def install_skill(target=None, global_=False):
     copied = 0
     for entry in sorted(src.iterdir()):
         if entry.name in SKIP_DIRS or entry.suffix == ".pyc":
+            continue
+        if entry.is_file() and entry.name in SKIP_ROOT_FILES:
             continue
         if entry.is_dir():
             copied += _copy_tree(entry, target / entry.name)

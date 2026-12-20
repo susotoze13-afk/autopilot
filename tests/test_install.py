@@ -20,9 +20,10 @@ def test_install_skill_local_copies_skill_files(run_ap, tmp_path):
     assert (dest / "phases" / "0-router.md").is_file()
     assert (dest / "prompts" / "executor.md").is_file()
     assert (dest / "tools" / "ap.py").is_file()
-    assert (dest / "dashboard-template.html").read_bytes() == (
-        DATA / "dashboard-template.html"
+    assert (dest / "phases" / "dashboard-template.html").read_bytes() == (
+        DATA / "phases" / "dashboard-template.html"
     ).read_bytes()
+    assert not (dest / "dashboard-template.html").exists()
     assert not list(dest.rglob("__pycache__"))
     assert not list(dest.rglob("*.pyc"))
 
@@ -51,7 +52,8 @@ def test_install_skill_global_uses_home(run_ap, tmp_path):
     assert (dest / "phases" / "0-router.md").is_file()
     assert (dest / "prompts" / "executor.md").is_file()
     assert (dest / "tools" / "ap.py").is_file()
-    assert (dest / "dashboard-template.html").is_file()
+    assert (dest / "phases" / "dashboard-template.html").is_file()
+    assert not (dest / "dashboard-template.html").exists()
     assert not (project / ".agents").exists()
 
 
@@ -88,5 +90,21 @@ def test_install_skill_function_accepts_target(tmp_path):
     assert (target / "phases" / "3-spec.md").is_file()
     assert (target / "prompts" / "review.md").is_file()
     assert (target / "tools" / "ap.py").is_file()
-    assert (target / "dashboard-template.html").is_file()
+    assert (target / "phases" / "dashboard-template.html").is_file()
+    assert not (target / "dashboard-template.html").exists()
     assert result
+
+
+def test_install_skill_dashboard_template_only_under_phases(tmp_path):
+    from autopilot.install import install_skill
+
+    target = tmp_path / "skill"
+    install_skill(target)
+
+    installed = target / "phases" / "dashboard-template.html"
+    assert installed.is_file()
+    assert installed.read_bytes() == (
+        DATA / "phases" / "dashboard-template.html"
+    ).read_bytes()
+    assert not (target / "dashboard-template.html").exists()
+    assert list(target.rglob("dashboard-template.html")) == [installed]
