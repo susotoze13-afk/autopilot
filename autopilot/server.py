@@ -26,13 +26,23 @@ def template_path() -> Path:
     return Path(__file__).resolve().parent / "data" / "dashboard-template.html"
 
 
+def _write_page(path: Path, text: str) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(tmp, path)
+
+
 def copy_dashboard(state) -> bool:
-    """Положить свежую копию шаблона дашборда в .autopilot/dashboard.html."""
+    """Положить свежую копию шаблона дашборда в .autopilot/dashboard.html
+    и такую же копию (не symlink) в .autopilot/index.html."""
     tpl = template_path()
     if not tpl.exists():
         return False
     state.autopilot_dir.mkdir(parents=True, exist_ok=True)
-    state.page_file.write_text(tpl.read_text(encoding="utf-8"), encoding="utf-8")
+    text = tpl.read_text(encoding="utf-8")
+    state.page_file.write_text(text, encoding="utf-8")
+    _write_page(state.page_file.with_name("index.html"), text)
     return True
 
 
@@ -60,10 +70,14 @@ def write_snapshot(state):
     payload = _snapshot_payload(state)
     new = page[: i + len(BEGIN)] + payload + page[j:]
     if new != page:
-        tmp = page_path.with_name("dashboard.html.tmp")
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write(new)
-        os.replace(tmp, page_path)
+        _write_page(page_path, new)
+    index_path = page_path.with_name("index.html")
+    try:
+        index_same = index_path.read_text(encoding="utf-8") == new
+    except OSError:
+        index_same = False
+    if not index_same:
+        _write_page(index_path, new)
     return "дашборд обновлён"
 
 
@@ -265,7 +279,7 @@ def check_update(state):
     if not remote or (local and remote <= local):
         return None
     home = _norm(os.path.expanduser("~"))
-    flag = " -g" if _norm(skill).startswith(home + "/.") else ""
+    flag = " --global" if _norm(skill).startswith(home + "/.") else ""
     v = lambda t: ".".join(map(str, t))
     return ("вышла версия Autopilot %s (у тебя %s): ap install-skill%s · "
             "что нового — github.com/%s/blob/main/CHANGELOG.md"

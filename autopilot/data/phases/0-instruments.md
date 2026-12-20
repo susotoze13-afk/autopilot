@@ -13,14 +13,14 @@ TPL=$(find -L ~/.claude/skills ~/.agents/skills ~/.claude/plugins .claude/skills
 [ -n "$TPL" ] && TPL=$(cd "$(dirname "$TPL")" && pwd -P)/dashboard-template.html
 command -v cygpath >/dev/null && TPL=$(cygpath -m "$TPL")   # Windows: C:/…, а не /c/…
 echo "skillDir = ${TPL%/phases/*}"
-mkdir -p "$A" && cp "$TPL" "$A/dashboard.html" && ln -sfn dashboard.html "$A/index.html"
+mkdir -p "$A" && rm -f "$A/index.html" && cp "$TPL" "$A/dashboard.html" && cp "$TPL" "$A/index.html"
 cp "${TPL%/phases/*}/tools/ap.py" "$A/ap.py"
 ```
 
 - **`skillDir` is what every subagent contract hangs on** — `prompts/executor.md` and `prompts/review.md` go down as paths built from it. It goes into `init` below and lives in `state.js`, never only in your context.
 - `find -L` and no `*` in it: skills are installed through symlinks, which a plain `find` does not follow, and an unmatched glob aborts the whole line in zsh. Empty output → widen the search once by hand and carry on.
 - **`python3` not a working interpreter** — on Windows it can be the Microsoft Store stub → use `python` or `py -3` wherever this skill says `python3`.
-- `index.html` is a symlink so the server answers `/` with the dashboard instead of a directory listing.
+- `index.html` is a copy of `dashboard.html` (not a symlink) so the server answers `/` with the dashboard instead of a directory listing on every OS.
 - Never regenerate the template, never read it into context, never edit it.
 
 ## 2. Start the run
@@ -32,6 +32,14 @@ python3 .autopilot/ap.py init --slug telegram-repair-bot --title "Телегра
 ```
 
 It creates the run directory `<YYYY-MM-DD>-<slug>--wip/` with `tickets/` inside, writes `state.js` with all eight stages (`preflight` active), adds the run's row to `.autopilot/README.md` (writing the file on a new repo), puts `.autopilot/serve.*` into `.gitignore`, raises the server and prints its address. A finished run's `state.js` is archived into that run's directory first; an unfinished one means this is a resume, and `init` refuses (`phases/0-resume.md`).
+
+**Run prepared by `ap init` beforehand** (`state.js` already exists with `finishedAt: null`, `skillDir` empty, only `preflight` active): do not call `init` again — it refuses while a run is open. Keep the slug, title, memory and run directory that `init` made, and record the skill directory, mode and depth in one call instead:
+
+```bash
+python3 .autopilot/ap.py set skillDir="<skillDir>" mode=<mode> depth=<depth> --check-update
+```
+
+Then go on to §3.
 
 A line starting with **`↑`** means a newer Autopilot is out: put it into the opening block as it is — one line, not a question, never an update mid-run.
 

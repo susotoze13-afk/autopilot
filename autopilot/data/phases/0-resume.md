@@ -1,6 +1,6 @@
 # Resuming an interrupted flight
 
-Read only when `.autopilot/state.js` exists with `finishedAt: null` and no other window is carrying the run (`phases/0-preflight.md`). The files are the memory — do not re-read the dialogue, do not redo finished phases, do not re-ask answered questions.
+Read only when `.autopilot/state.js` exists with `finishedAt: null` and no other window is carrying the run (`phases/0-preflight.md`). A state left by bare `ap init` with `skillDir` empty is a prepared new run, not a resume — follow `phases/0-preflight.md` instead. The files are the memory — do not re-read the dialogue, do not redo finished phases, do not re-ask answered questions.
 
 1. **Read, in this order:** the memory file (`memoryFile` in `state.js`), `state.js` itself (`dir`, `skillDir`, `mode`, `depth`, `tier`, the stages, the tickets), `manifest.md`, `interfaces.md`, every `*-brief.md` in `dir` oldest first, `## Дополнения` included, `carried.md` if it is there — and then **the file of the phase the active stage names**.
 2. **Re-read the `## Product-Engineering routing` section in `manifest.md`.** If the brief, stack or user override changed since it was written, re-apply `phases/0-router.md` and update the routing section before continuing.

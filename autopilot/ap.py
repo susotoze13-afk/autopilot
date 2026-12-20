@@ -8,7 +8,9 @@
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
+from pathlib import Path
 
 from .server import (check_update, copy_dashboard, serve, stop_later, stop_now,
                      write_snapshot)
@@ -174,6 +176,11 @@ def cmd_init(root, opt):
     (state.run_dir / "tickets").mkdir(parents=True, exist_ok=True)
     if not copy_dashboard(state):
         notes.append("! шаблон дашборда не найден в пакете — dashboard.html не создан")
+    tool_src = Path(__file__).resolve().parent / "data" / "tools" / "ap.py"
+    try:
+        shutil.copyfile(tool_src, state.autopilot_dir / "ap.py")
+    except OSError:
+        notes.append("! не смог скопировать ap.py в .autopilot/")
     save(state)
     write_snapshot(state)
     ensure_gitignore(root)

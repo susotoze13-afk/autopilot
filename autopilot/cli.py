@@ -48,8 +48,8 @@ HELP_EXTRA = {
     "init": (
         "ap init --slug <slug> --title \"…\" [--mode …] [--depth …] "
         "[--memory-file AGENTS.md] [--memory-owner autopilot] [--force] [--no-serve]\n"
-        "Создаёт .autopilot/state.js, папку прогона с tickets/, dashboard.html, "
-        "AGENTS.md/CLAUDE.md при необходимости и строку .autopilot/serve.* в .gitignore.\n"
+        "Создаёт .autopilot/state.js, ap.py, папку прогона с tickets/, dashboard.html, "
+        "index.html, AGENTS.md/CLAUDE.md при необходимости и строку .autopilot/serve.* в .gitignore.\n"
     ),
     "install-skill": (
         "ap install-skill [--global]\n"
@@ -69,21 +69,46 @@ def _reconfigure():
             pass
 
 
+VALUE_OPTS = {
+    "note", "slug", "title", "mode", "depth", "memory-file", "memory-owner",
+    "skill-dir", "tests", "commit", "result", "placeholder", "brief-file",
+    "repo", "branch", "remote", "description", "python", "item", "mismatch",
+}
+
+
 def parse_args(argv):
+    """Флаги со значением берут следующий токен (даже начинающийся с --) или
+    `--flag=value`; остальные флаги булевы и следующий позиционный не съедают."""
     pos, opt, multi = [], {}, {}
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a.startswith("--"):
-            key = a[2:]
-            if i + 1 < len(argv) and not argv[i + 1].startswith("--"):
-                opt[key] = argv[i + 1]
-                multi.setdefault(key, []).append(argv[i + 1])
-                i += 2
+        if a.startswith("--") and a != "--":
+            raw = a[2:]
+            if "=" in raw:
+                key, val = raw.split("=", 1)
+                if key in VALUE_OPTS:
+                    opt[key] = val
+                    multi.setdefault(key, []).append(val)
+                else:
+                    opt[key] = True
+                i += 1
+                continue
+            key = raw
+            if key in VALUE_OPTS:
+                if i + 1 < len(argv):
+                    val = argv[i + 1]
+                    opt[key] = val
+                    multi.setdefault(key, []).append(val)
+                    i += 2
+                else:
+                    opt[key] = None
+                    i += 1
                 continue
             opt[key] = True
-        else:
-            pos.append(a)
+            i += 1
+            continue
+        pos.append(a)
         i += 1
     return pos, opt, multi
 

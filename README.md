@@ -60,18 +60,10 @@ pip install -e .
 
 ## Быстрый старт
 
-1. Перейдите в папку проекта, где хотите вести сборку, и создайте прогон:
+1. Перейдите в папку проекта, где хотите вести сборку, и установите навык:
 
    ```bash
    cd путь-к-вашему-проекту
-   ap init --slug my-project --title "Мой проект"
-   ```
-
-   Команда создаёт `.autopilot/`, `state.js`, папку прогона с `tickets/` и дашборд, а при необходимости — `.gitignore`, `AGENTS.md` и `CLAUDE.md`. Существующие `AGENTS.md` и `CLAUDE.md` без служебных маркеров не перезаписываются.
-
-2. Установите навык в проект:
-
-   ```bash
    ap install-skill
    ```
 
@@ -81,7 +73,7 @@ pip install -e .
    ap install-skill --global
    ```
 
-3. Откройте чат агента в папке проекта и вызовите навык:
+2. Откройте чат агента в папке проекта и вызовите навык:
 
    ```text
    /autopilot
@@ -95,6 +87,8 @@ pip install -e .
 
    `/autopilot` без слов продолжает прерванный прогон.
 
+3. Навык сам подготовит прогон: создаст `.autopilot/`, `state.js`, `ap.py`, папку прогона с `tickets/` и дашборд, а при необходимости — `.gitignore`, `AGENTS.md` и `CLAUDE.md`. Существующие `AGENTS.md` и `CLAUDE.md` без служебных маркеров не перезаписываются.
+
 4. Агент сам проведёт сборку: требования → спецификация → план → разработка → ревью → приёмка. Дашборд откроется сам; его также можно открыть двойным кликом по `.autopilot/dashboard.html`.
 
 Подробное руководство — в [docs/USAGE.md](docs/USAGE.md).
@@ -107,7 +101,7 @@ pip install -e .
 |---|---|
 | `ap --help`, `ap --version` | Справка и версия |
 | `ap install-skill [--global]` | Копирует навык в `.agents/skills/autopilot` проекта или в `~/.agents/skills/autopilot` |
-| `ap init --slug <slug> --title "<название>"` | Создаёт прогон в текущем проекте: `.autopilot/`, `state.js`, папку прогона, дашборд |
+| `ap init --slug <slug> --title "<название>"` | Создаёт прогон в текущем проекте: `.autopilot/`, `state.js`, `ap.py`, папку прогона, `dashboard.html` и `index.html`; обычно его вызывает навык `/autopilot` |
 | `ap stage <этап> [start / done / skip / fail]` | Отмечает этап прогона: `preflight`, `manifest`, `briefing`, `spec`, `plan`, `build`, `review`, `final` |
 | `ap ticket <id…> start / review / repair / done / fail / retry / reset` | Отмечает состояние таска |
 | `ap tickets` | Публикует таски из файлов `tickets/*.md` |

@@ -4,6 +4,7 @@ Configure the repo, pick the project memory, raise the instruments. Decide which
 
 | On disk | Case | What happens |
 |---|---|---|
+| `state.js` with `finishedAt: null`, `skillDir` empty and only `preflight` active | **run prepared by `ap init`** | everything below, in order; do **not** call `init` again — record `skillDir`, mode and depth with one `set` call (`phases/0-instruments.md` §2) |
 | `state.js` with `finishedAt: null`, `updatedAt` under five minutes old **and** the server in `.autopilot/serve.pid` answering | **the run is going on in another window** | nothing — say so in one line and ask which window carries on |
 | `state.js` with `finishedAt: null` | **resume** | read `phases/0-resume.md` and follow it instead of this file |
 | `state.js` with `finishedAt` set | **new feature in a configured repo** | everything below; `init` archives the finished run's state into its own directory |
